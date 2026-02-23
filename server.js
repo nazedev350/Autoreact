@@ -1,59 +1,48 @@
-const express = require('express');
-const cors = require('cors');
-const axios = require('axios');
-const bodyParser = require('body-parser');
+const express = require("express");
+const serverless = require("serverless-http");
+const cors = require("cors");
+const axios = require("axios");
 
 const app = express();
-const PORT = 3000;
-
-// Middleware
 app.use(cors());
-app.use(bodyParser.json());
+app.use(express.json());
 
-// GANTI INI DENGAN API KEY KAMU (Array)
-// Misal: const apiKeys = ['key1', 'key2', 'key3'];
-const apiKeys = [
-    '83f1176cff36c635c61c581000e4be646eabadeafd4468e3c2f487dc4173351d',
-    '83f1176cff36c635c61c581000e4be646eabadeafd4468e3c2f487dc4173351d' 
-]; 
+// API KEY dari ENV
+const apiKeys = process.env.API_KEYS.split("83f1176cff36c635c61c581000e4be646eabadeafd4468e3c2f487dc4173351d");
 
-const TARGET_URL = 'https://foreign-marna-sithaunarathnapromax-9a005c2e.koyeb.app/api/channel/react-to-post';
+const TARGET_URL =
+  "https://foreign-marna-sithaunarathnapromax-9a005c2e.koyeb.app/api/channel/react-to-post";
 
-app.post('/api/react', async (req, res) => {
-    const { link, emoji } = req.body;
+app.post("/api/react", async (req, res) => {
+  const { link, emoji } = req.body;
 
-    if (!link || !emoji) {
-        return res.status(400).json({ success: false, message: 'Link dan Emoji wajib diisi!' });
-    }
+  if (!link || !emoji) {
+    return res.status(400).json({ success: false });
+  }
 
-    let successCount = 0;
-    let failCount = 0;
+  let success = 0;
+  let fail = 0;
 
-    // Loop melalui semua API Keys (mirip logic bot kamu)
-    for (const apiKey of apiKeys) {
-        try {
-            const response = await axios.post(TARGET_URL, {
-                post_link: link,
-                reacts: emoji
-            }, {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${apiKey}`
-                }
-            });
-
-            if (response.data) {
-                successCount++;
-                console.log(`Sukses dengan key: ${apiKey.substring(0, 5)}...`);
-            }
-        } catch (error) {
-            failCount++;
-            console.error(`Gagal dengan key: ${apiKey.substring(0, 5)}... - ${error.message}`);
+  for (const apiKey of apiKeys) {
+    try {
+      await axios.post(
+        TARGET_URL,
+        { post_link: link, reacts: emoji },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${apiKey}`,
+          },
         }
+      );
+      success++;
+    } catch {
+      fail++;
     }
+  }
 
-    res.json({
-        success: true,
-        message: `Proses Selesai! Berhasil: ${successCount}, Gagal: ${failCount}`
-    });
+  res.json({ success, fail });
 });
+
+// INI YANG PALING PENTING
+module.exports.handler = serverless(app);
