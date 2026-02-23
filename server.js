@@ -57,7 +57,3 @@ app.post('/api/react', async (req, res) => {
         message: `Proses Selesai! Berhasil: ${successCount}, Gagal: ${failCount}`
     });
 });
-
-app.listen(PORT, () => {
-    console.log(`Server React Auto running at http://localhost:${PORT}`);
-});
