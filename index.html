@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto React Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1><i class="fa-solid fa-robot"></i> Auto React</h1>
+                <p>Powered by YudzzV2</p>
+            </div>
+
+            <div class="form-group">
+                <label>Post Link</label>
+                <input type="text" id="postLink" placeholder="https://www.whatsapp.com/channel/113...">
+            </div>
+
+            <div class="form-group">
+                <label>Emoji (Pisahkan dengan koma)</label>
+                <input type="text" id="emojiInput" placeholder="😂,❤️,😍">
+            </div>
+
+            <button id="reactBtn" onclick="sendReact()">
+                <span id="btnText">Kirim React</span>
+                <div class="loader" id="loader"></div>
+            </button>
+
+            <div id="result" class="result-box"></div>
+        </div>
+    </div>
+
+    <script src="server.js"></script>
+</body>
+</html>
